@@ -1,3 +1,22 @@
+---
+import type { TransformEffect } from "astro:schema";
+import "../styles/global.css";
+import type { LandingPage, StrapiResponse } from "../types/type";
+
+const BASE_API =
+	import.meta.env.VITE_STRAPI_BASE_URL || "http://localhost:1337";
+async function getFromStrapi(): Promise<StrapiResponse<LandingPage>> {
+	const path = "/api/landing-page";
+	const url = new URL(path, BASE_API);
+
+	const response = await fetch(url);
+	return response.json();
+}
+const globalData = await getFromStrapi();
+
+const a = globalData.data?.description;
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
@@ -8,7 +27,13 @@
 		<title>Astro Basics</title>
 	</head>
 	<body>
-		<slot />
+		<!-- <slot /> -->
+		{a && <div>{a}</div>}
+		<!-- <pre>{JSON.stringify(globalData)}</pre> -->
+		<!-- <pre>{id}</pre>
+		<pre>{title}</pre>
+		<pre>{content}</pre>
+		<pre>{published}</pre> -->
 	</body>
 </html>
 

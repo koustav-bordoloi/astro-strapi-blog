@@ -1,0 +1,230 @@
+---
+
+---
+
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+        <title>Tailwind v4 Landing Page with Side Drawer</title>
+        <!-- No need for CDN if Tailwind is configured in Astro -->
+    </head>
+    <body
+        class="bg-gradient-to-br from-blue-50 via-white to-purple-50 min-h-screen flex flex-col"
+    >
+        <!-- Header/Navbar -->
+        <nav class="px-8 py-6 flex justify-between items-center">
+            <div class="text-2xl font-bold text-indigo-700 tracking-tight">
+                BrandLogo
+            </div>
+
+            <!-- Hamburger button (mobile) -->
+            <button
+                id="menu-btn"
+                class="md:hidden text-indigo-700 focus:outline-none"
+                aria-label="Open menu"
+                type="button"
+            >
+                <svg
+                    class="w-7 h-7"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+
+            <!-- Desktop nav links -->
+            <div id="nav-links" class="hidden md:flex space-x-6 items-center">
+                <a
+                    href="#"
+                    class="py-2 px-3 text-gray-600 hover:text-indigo-700 transition"
+                    >Features</a
+                >
+                <a
+                    href="#"
+                    class="py-2 px-3 text-gray-600 hover:text-indigo-700 transition"
+                    >Pricing</a
+                >
+                <a
+                    href="#"
+                    class="py-2 px-3 text-gray-600 hover:text-indigo-700 transition"
+                    >Contact</a
+                >
+                <a
+                    href="#"
+                    class="py-2 px-5 bg-indigo-700 text-white rounded-lg shadow hover:bg-indigo-800 transition flex items-center"
+                    >Sign Up</a
+                >
+            </div>
+        </nav>
+
+        <!-- Side drawer menu -->
+        <div
+            id="side-menu"
+            class="fixed top-0 left-0 h-full w-64 bg-white shadow-lg transform -translate-x-full transition-transform duration-300 ease-in-out z-50"
+        >
+            <!-- Close button -->
+            <button
+                id="close-btn"
+                class="p-4 focus:outline-none"
+                aria-label="Close menu"
+                type="button"
+            >
+                <svg
+                    class="w-6 h-6 text-indigo-700"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <!-- Menu links -->
+            <nav class="flex flex-col px-6 py-4 space-y-4 text-gray-700">
+                <a href="#" class="hover:text-indigo-700">Features</a>
+                <a href="#" class="hover:text-indigo-700">Pricing</a>
+                <a href="#" class="hover:text-indigo-700">Contact</a>
+                <a
+                    href="#"
+                    class="bg-indigo-700 text-white py-2 px-4 rounded-lg shadow hover:bg-indigo-800 text-center"
+                    >Sign Up</a
+                >
+            </nav>
+        </div>
+
+        <!-- Backdrop overlay -->
+        <div
+            id="backdrop"
+            class="fixed inset-0 bg-neutral-800/40 opacity-0 pointer-events-none transition-opacity duration-300 z-40"
+        >
+        </div>
+
+        <script is:inline>
+            if (typeof window !== "undefined") {
+                const menuBtn = document.getElementById("menu-btn");
+                const sideMenu = document.getElementById("side-menu");
+                const closeBtn = document.getElementById("close-btn");
+                const backdrop = document.getElementById("backdrop");
+
+                function openMenu() {
+                    sideMenu.classList.remove("-translate-x-full");
+                    backdrop.classList.remove(
+                        "opacity-0",
+                        "pointer-events-none",
+                    );
+                }
+                function closeMenu() {
+                    sideMenu.classList.add("-translate-x-full");
+                    backdrop.classList.add("opacity-0", "pointer-events-none");
+                }
+
+                menuBtn.addEventListener("click", openMenu);
+                closeBtn.addEventListener("click", closeMenu);
+                backdrop.addEventListener("click", closeMenu);
+            }
+        </script>
+
+        <!-- Hero Section -->
+        <section
+            class="flex-1 flex flex-col items-center justify-center text-center px-6 py-16"
+        >
+            <h1
+                class="text-5xl font-extrabold text-indigo-900 mb-6 max-w-3xl leading-tight"
+            >
+                Unlock Your Business Potential with
+                <span
+                    class="text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text"
+                    >Tailwind 4</span
+                >
+            </h1>
+            <p class="text-lg text-gray-600 mb-8 max-w-xl mx-auto">
+                Build blazing-fast, visually stunning, and highly responsive
+                landing pages with the latest features of Tailwind CSS v4.0.
+            </p>
+            <div class="flex gap-4 justify-center">
+                <a
+                    href="#"
+                    class="bg-indigo-700 text-white px-8 py-3 rounded-lg font-medium shadow hover:bg-indigo-800 transition"
+                    >Get Started</a
+                >
+                <a
+                    href="#"
+                    class="bg-white border border-indigo-200 text-indigo-700 px-8 py-3 rounded-lg font-medium hover:border-indigo-500 transition"
+                    >Learn More</a
+                >
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section
+            class="max-w-6xl mx-auto md:grid md:grid-cols-3 gap-8 py-16 px-6"
+        >
+            <div
+                class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition flex flex-col items-center mb-8 md:mb-0"
+            >
+                <span class="text-4xl text-purple-600 mb-4">⚡</span>
+                <h3 class="font-semibold text-xl mb-2">Lightning Fast</h3>
+                <p class="text-gray-500 text-center">
+                    Powered by the Oxide engine for rapid builds and top-notch
+                    performance, even on large projects.
+                </p>
+            </div>
+            <div
+                class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition flex flex-col items-center mb-8 md:mb-0"
+            >
+                <span class="text-4xl text-indigo-600 mb-4">🎨</span>
+                <h3 class="font-semibold text-xl mb-2">Modern Design</h3>
+                <p class="text-gray-500 text-center">
+                    Fully customizable and responsive. Includes modern colors,
+                    enhanced typography, and flexible layouts.
+                </p>
+            </div>
+            <div
+                class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition flex flex-col items-center"
+            >
+                <span class="text-4xl text-pink-600 mb-4">🔒</span>
+                <h3 class="font-semibold text-xl mb-2">
+                    Secure and Accessible
+                </h3>
+                <p class="text-gray-500 text-center">
+                    Production-ready code with accessibility best practices for
+                    all users, on every device.
+                </p>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section
+            class="py-16 bg-gradient-to-r from-indigo-100 to-purple-100 text-center"
+        >
+            <h2 class="text-3xl font-bold text-indigo-900 mb-4">
+                Ready to get started?
+            </h2>
+            <p class="text-gray-600 mb-8">
+                Join thousands of developers using Tailwind CSS v4 to build
+                outstanding web experiences.
+            </p>
+            <a
+                href="#"
+                class="bg-indigo-700 text-white px-10 py-3 rounded-lg font-medium shadow hover:bg-indigo-800 transition"
+                >Create Your Free Account</a
+            >
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-8 text-center text-gray-400 text-sm">
+            &copy; 2025 BrandName. All rights reserved.
+        </footer>
+    </body>
+</html>
